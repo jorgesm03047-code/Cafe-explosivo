@@ -252,7 +252,7 @@ function Footer() {
         <a href={homeSection('inicio')}><Brand /></a>
         <div className="footer-credits">
           <p>Una película de Pan J. Gael</p>
-          <p className="developer-credit">Web desarrollada por Jorge Santos by TECSM</p>
+          <p className="developer-credit">Web desarrollada por Jorge Santos</p>
         </div>
         <nav id="redes" className="footer-social" aria-label="Redes sociales oficiales">
           {socialLinks.map(({ id, label, url }) => (
