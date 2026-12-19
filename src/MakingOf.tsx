@@ -4,8 +4,8 @@ import { homeSection, media } from './routes'
 const chapters = [
   {
     title: 'De un guion personal a una película',
-    photo: 'claqueta',
-    alt: 'Integrante de la producción con una claqueta.',
+    photo: 'origen',
+    alt: 'Autorretrato de un joven con gafas y camisa a cuadros en un interior.',
     paragraphs: [
       'Jesús Gael Escamilla Pelcastre, conocido como Pan J. Gael, comenzó este proyecto a los 19 años en Xicotepec de Juárez. Lo que nació como un guion personal acabaría convirtiéndose en Café Explosivo de Juárez: De verde a rojo.',
       'El primer título del guion fue EGO. A partir de ese punto de partida, Pan J. Gael asumió la escritura, la dirección y la producción del largometraje. La idea fue tomando forma con la participación de personas de su ciudad y de la región.',
