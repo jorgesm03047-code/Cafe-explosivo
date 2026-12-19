@@ -48,3 +48,11 @@ Las secciones y los logotipos tienen entradas breves al aparecer en pantalla. GS
 ## Galería y fichas
 
 La galería usa tres fotografías reales del rodaje. Cada foto abre un visor con zoom y navegación por flechas. La página `/como-lo-hicimos/` amplía el texto de producción suministrado. Las fichas del cast toman nombres y retratos de `cast` en `src/content.ts`. Los créditos sin confirmar se muestran como pendientes.
+
+## Imagen al compartir
+
+Las cuatro páginas incluyen título, descripción, Open Graph y tarjeta de imagen grande. La imagen JPEG de 1200 × 630 está en `public/media/compartir-poster.jpg` y usa el logo y los personajes del póster suministrado. Su URL absoluta apunta al archivo público de este repositorio en GitHub.
+
+Cuando se publique el sitio, configura `SITE_URL` con su dirección HTTPS, incluida la subcarpeta si existe, y ejecuta `npm run build`. Vite generará la URL canónica y `og:url` de cada página. Por ejemplo, `SITE_URL=https://dominio-oficial.mx/ npm run build`, sustituyendo el dominio por el real.
+
+La vista previa de WhatsApp requiere que el enlace de la página sea público. El enlace local sirve para revisar el sitio en este equipo.
