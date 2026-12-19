@@ -44,3 +44,9 @@ Edita [src/content.ts](src/content.ts) y vuelve a compilar.
 ## Movimiento y accesibilidad
 
 Las secciones y los logotipos tienen entradas breves al aparecer en pantalla. GSAP sincroniza las cuatro capas del póster con el desplazamiento en escritorio y móvil, con un movimiento suave al pasar el cursor en escritorio. El póster estático se muestra mientras cargan las capas y con movimiento reducido. El sitio respeta la preferencia de movimiento reducido y ofrece un enlace para saltar al contenido, navegación por teclado, pestañas con flechas y cierre del reproductor con Escape.
+
+## Galería, fichas y ambiente
+
+La galería usa tres fotografías reales del rodaje. Cada foto abre un visor con zoom y navegación por flechas. Las fichas del cast toman nombres y retratos de `cast` en `src/content.ts`. Los créditos sin confirmar se muestran como pendientes.
+
+El botón del pie activa un ambiente tonal original generado con Web Audio. Se inicia mediante una acción del visitante y se pausa al abrir diálogos o al ocultar la pestaña. Las transiciones entre páginas usan View Transitions cuando el navegador las admite. Los efectos respetan la preferencia de movimiento reducido.

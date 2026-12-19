@@ -1,3 +1,4 @@
+import { Gallery, Modal, SoundToggle } from './Experience'
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Menu, Play, X } from 'lucide-react'
@@ -149,6 +150,10 @@ function Trailer() {
         trigger.current?.focus()
       }}>
         <div className="video-shell">
+          <button className="fullscreen-video" onClick={() => {
+            const frame = dialogue.current?.querySelector('iframe')
+            if (frame?.requestFullscreen) void frame.requestFullscreen().catch(() => {})
+          }}>Pantalla completa</button>
           <button className="close-video" type="button" aria-label="Cerrar tráiler" onClick={() => dialogue.current?.close()} autoFocus><X /></button>
           {isPlaying && <iframe title="Tráiler de Café Explosivo de Juárez" src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
@@ -200,6 +205,8 @@ function Production() {
 }
 
 function Cast() {
+  const [selected, setSelected] = useState<number | null>(null)
+  const member = selected === null ? null : cast[selected]
   return (
     <section id="elenco" className="cast section-pad" aria-labelledby="cast-title">
       <div className="wrap">
@@ -210,6 +217,7 @@ function Cast() {
         <div className="cast-grid">
           {cast.map(({ character, actor, photo }, index) => (
             <article className="cast-card" data-reveal key={photo}>
+              <button className="cast-open" onClick={() => setSelected(index)} aria-label={`Ver ficha de ${character || `Personaje ${index + 1}`}`}>
               <div className="cast-portrait">
                 <img src={media(photo)} width="294" height="345" loading="lazy" alt="" />
                 <span className="grain" />
@@ -218,10 +226,21 @@ function Cast() {
                 <h3>{character || `Personaje ${index + 1}`}</h3>
                 <p>{actor || 'Intérprete por confirmar'}</p>
               </div>
+              <span className="cast-detail-link">Ver ficha <ArrowUpRight size={16} /></span>
+              </button>
             </article>
           ))}
         </div>
       </div>
+      <Modal open={member !== null} title="Ficha del elenco" onClose={() => setSelected(null)}>
+        {member && <div className="cast-profile">
+          <img src={media(member.photo)} alt={member.character || `Personaje ${selected! + 1}`} />
+          <div><p className="eyebrow">Elenco</p><h2>{member.character || `Personaje ${selected! + 1}`}</h2>
+            <p>{member.actor || 'Intérprete por confirmar'}</p>
+            <p>Retrato del póster oficial de Café Explosivo de Juárez.</p>
+          </div>
+        </div>}
+      </Modal>
     </section>
   )
 }
@@ -253,6 +272,7 @@ function Footer() {
       <div className="wrap footer-inner" data-reveal>
         <a href={homeSection('inicio')}><Brand /></a>
         <p>Una película de Pan J. Gael</p>
+        <SoundToggle />
         <nav id="redes" className="footer-social" aria-label="Redes sociales oficiales">
           {socialLinks.map(({ id, label, url }) => (
             <a key={id} href={url} target="_blank" rel="noreferrer" aria-label={label}>
@@ -274,6 +294,7 @@ function Home() {
       <Hero />
       <Trailer />
       <Production />
+      <Gallery />
       <Cast />
       <HomeSupport />
     </>

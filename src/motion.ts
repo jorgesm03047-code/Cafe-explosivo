@@ -27,11 +27,32 @@ function mountHero(hero: HTMLElement, poster: HTMLElement) {
         y: (_, layer: HTMLImageElement) => Number(layer.dataset.y) * 1.6 * distance(),
       }, 0)
       .to('.city', { y: () => 14 * distance() }, 0)
+      .to('.scene-light', { '--light-intensity': .5 }, 0)
+      .to('.scene-orbit', { rotation: -9 }, 0)
 
     if (desktop.matches) {
       const offset = gsap.quickTo(poster, 'x', { duration: 0.65, ease: 'power3.out' })
-      const move = (event: PointerEvent) => offset((event.clientX / window.innerWidth - 0.5) * 14)
-      const reset = () => offset(0)
+      const pointer = layers.map(layer => ({
+        x: gsap.quickTo(layer, '--pointer-x', { duration: .75, ease: 'power3.out' }),
+        y: gsap.quickTo(layer, '--pointer-y', { duration: .75, ease: 'power3.out' }),
+      }))
+
+      const move = (event: PointerEvent) => {
+        const rect = hero.getBoundingClientRect()
+        const x = (event.clientX - rect.left) / rect.width - .5
+        const y = (event.clientY - rect.top) / rect.height - .5
+        offset(x * 10)
+        pointer.forEach((layer, index) => {
+          layer.x(x * (index + 1) * 2)
+          layer.y(y * (index + 1) * 1.2)
+        })
+
+      }
+      const reset = () => {
+        offset(0)
+        pointer.forEach(layer => { layer.x(0); layer.y(0) })
+
+      }
       hero.addEventListener('pointermove', move)
       hero.addEventListener('pointerleave', reset)
       stopPointer = () => {
