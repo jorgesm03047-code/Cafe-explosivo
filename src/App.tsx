@@ -1,3 +1,5 @@
+import { loadYouTubeAPI } from './youtube'
+import type { YouTubePlayer } from './youtube'
 import { MakingOf } from './MakingOf'
 import { Gallery, Modal } from './Experience'
 import { useEffect, useRef, useState } from 'react'
@@ -116,11 +118,57 @@ function SectionHeading({ label, title, id }: { label?: string; title: string; i
 function Trailer() {
   const dialogue = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
-  const [isPlaying, setPlaying] = useState(false)
+  const section = useRef<HTMLElement>(null)
+  const iframe = useRef<HTMLIFrameElement>(null)
+  const player = useRef<YouTubePlayer | null>(null)
+  const playerReady = useRef(false)
+  const [prepared, setPrepared] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [error, setError] = useState(false)
   const videoId = /^[\w-]{11}$/.test(film.youtubeId) ? film.youtubeId : ''
 
+  useEffect(() => {
+    if (!videoId) return
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType || '')) return
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      setPrepared(true)
+      observer.disconnect()
+    }, { rootMargin: '200px 0px' })
+    if (section.current) observer.observe(section.current)
+    return () => observer.disconnect()
+  }, [videoId])
+
+  useEffect(() => {
+    if (!prepared || !iframe.current) return
+    let active = true
+    let instance: YouTubePlayer | undefined
+    void loadYouTubeAPI().then(api => {
+      if (!active || !iframe.current) return
+      instance = new api.Player(iframe.current, {
+        events: {
+          onReady() {
+            if (!active) return
+            playerReady.current = true
+            setReady(true)
+            if (dialogue.current?.open) instance?.playVideo()
+          },
+          onError() { if (active) setError(true) },
+        },
+      })
+      player.current = instance
+    }).catch(() => { if (active) setError(true) })
+    return () => {
+      active = false
+      playerReady.current = false
+      player.current = null
+      instance?.destroy()
+    }
+  }, [prepared])
+
   return (
-    <section className="trailer section-pad" id="trailer" aria-labelledby="trailer-title">
+    <section ref={section} className="trailer section-pad" id="trailer" aria-labelledby="trailer-title">
       <div className="wrap">
         <div className="section-intro" data-reveal>
           <SectionHeading title="Mira el tráiler" id="trailer-title" />
@@ -135,9 +183,12 @@ function Trailer() {
           </div>
           <div className="screen-content">
             {videoId ? (
-              <button ref={trigger} type="button" className="play-trigger" aria-haspopup="dialog" onClick={() => {
+              <button ref={trigger} type="button" className="play-trigger" aria-haspopup="dialog"
+                onPointerEnter={() => setPrepared(true)} onFocus={() => setPrepared(true)}
+                onClick={() => {
                 dialogue.current?.showModal()
-                setPlaying(true)
+                setPrepared(true)
+                if (playerReady.current) player.current?.playVideo()
               }}><span className="play-icon"><Play fill="currentColor" aria-hidden="true" /></span><span className="play-label">Ver tráiler</span></button>
             ) : <p className="trailer-pending"><span className="play-icon"><Play fill="currentColor" aria-hidden="true" /></span> Tráiler oficial pendiente</p>}
           </div>
@@ -146,7 +197,7 @@ function Trailer() {
       {videoId && <dialog className="video-dialog" ref={dialogue} aria-label="Tráiler oficial" onClick={event => {
         if (event.target === event.currentTarget) dialogue.current?.close()
       }} onClose={() => {
-        setPlaying(false)
+        if (playerReady.current) player.current?.pauseVideo()
         trigger.current?.focus()
       }}>
         <div className="video-shell">
@@ -155,8 +206,15 @@ function Trailer() {
             if (frame?.requestFullscreen) void frame.requestFullscreen().catch(() => {})
           }}>Pantalla completa</button>
           <button className="close-video" type="button" aria-label="Cerrar tráiler" onClick={() => dialogue.current?.close()} autoFocus><X /></button>
-          {isPlaying && <iframe title="Tráiler de Café Explosivo de Juárez" src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />}
+          {prepared && <div className="player-frame" aria-busy={!ready && !error}>
+            {!ready && <p className="player-status" role="status">{error
+              ? 'Puedes reproducir el tráiler con los controles de YouTube o abrirlo en YouTube.'
+              : 'Preparando el tráiler…'}</p>}
+            <iframe ref={iframe} title="Tráiler de Café Explosivo de Juárez"
+              src={`https://www.youtube-nocookie.com/embed/${videoId}?enablejsapi=1&playsinline=1&autoplay=0&origin=${encodeURIComponent(window.location.origin)}`}
+              loading="eager" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+          </div>}
           <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noreferrer">Abrir en YouTube <ArrowUpRight size={15} /></a>
         </div>
       </dialog>}

@@ -26,7 +26,7 @@ Edita [src/content.ts](src/content.ts) y vuelve a compilar.
 
 | Campo | Qué agregar |
 | --- | --- |
-| `film.youtubeId` | El identificador de 11 caracteres del tráiler oficial ya configurado. El reproductor se carga al pulsar el botón del tráiler. |
+| `film.youtubeId` | El identificador de 11 caracteres del tráiler oficial ya configurado. El reproductor se prepara al acercarse a la sección y comienza al pulsar el botón. Con ahorro de datos o conexión 2G se prepara al interactuar. Al cerrar se pausa y se reutiliza en la siguiente apertura. |
 | `donationAccount` | Titular (`beneficiary`), banco (`bank`) y CLABE (`clabe`) autorizados para recibir transferencias. La página muestra los datos cuando los tres campos están completos. |
 | `socialLinks` | Los enlaces oficiales de Instagram, Facebook, YouTube y TikTok. Se muestran en el pie de las tres páginas. `instagramUrl` también se usa en el botón de patrocinio. |
 | `sponsors` | El nombre y el nombre base del archivo WebP de cada patrocinador. Los logotipos están en `public/media/sponsors/`. |
