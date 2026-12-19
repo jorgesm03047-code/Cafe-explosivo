@@ -1,0 +1,74 @@
+import { ArrowDown, ArrowRight, ArrowUpRight, Landmark } from 'lucide-react'
+import { donationAccount, instagramUrl, sponsors } from './content'
+import { media, routes } from './routes'
+
+export function Sponsors() {
+  return (
+    <section className="support-page sponsors-page section-pad" aria-labelledby="sponsors-title">
+      <div className="wrap">
+        <div className="support-intro">
+          <div data-reveal>
+            <h1 id="sponsors-title">Patrocinadores</h1>
+            <p className="support-lead">Gracias a las personas y negocios que apoyaron la película.</p>
+            <a className="button primary sponsor-cta" href={instagramUrl} target="_blank" rel="noreferrer">
+              Quiero ser patrocinador <ArrowUpRight size={17} />
+            </a>
+          </div>
+          <aside className="sponsor-thanks" data-reveal aria-label="Agradecimiento especial">
+            <p className="eyebrow section-label">Agradecimiento especial</p>
+            <p>Dr. Jesús Coxca y química Jazmín García</p>
+          </aside>
+        </div>
+        <ul className="sponsor-grid" aria-label="Patrocinadores de la película">
+          {sponsors.map(({ name, logo }) => (
+            <li key={logo} data-reveal><img src={media(`sponsors/${logo}.webp`)} alt={name} /></li>
+          ))}
+        </ul>
+        <div className="support-links" data-reveal>
+          <a className="inline-link" href={routes.donations}>Conoce cómo apoyar <ArrowRight size={17} /></a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Donations() {
+  const { beneficiary, bank, clabe } = donationAccount
+  const accountAvailable = beneficiary && bank && clabe
+
+  return (
+    <section className="support-page donations-page section-pad" aria-labelledby="donations-title">
+      <div className="wrap donations-layout">
+        <div>
+          <div data-reveal>
+            <h1 id="donations-title">Donativos</h1>
+            <p className="support-lead">Apoya el cine independiente hecho en Xicotepec de Juárez.</p>
+          </div>
+          <figure className="donations-photo" data-reveal>
+            <img src={media('rodaje-1200.webp')} srcSet={`${media('rodaje-640.webp')} 640w, ${media('rodaje-1200.webp')} 1200w`}
+              sizes="(max-width: 820px) 90vw, 54vw" width="1200" height="800"
+              alt="Parte del equipo de la película prepara una escena durante el rodaje." />
+            <figcaption>Archivo del rodaje</figcaption>
+          </figure>
+        </div>
+        <div className="donation donation-panel" data-reveal>
+          <span className="grain" />
+          <Landmark className="donation-icon" aria-hidden="true" size={32} strokeWidth={1.5} />
+          <h2>Transferencia bancaria</h2>
+          {accountAvailable ? (
+            <dl className="bank-details">
+              <div><dt>Titular</dt><dd>{beneficiary}</dd></div>
+              <div><dt>Banco</dt><dd>{bank}</dd></div>
+              <div><dt>CLABE</dt><dd>{clabe}</dd></div>
+            </dl>
+          ) : (
+            <>
+              <p>Los datos de la cuenta bancaria para transferencias están pendientes. Publicaremos aquí el titular, el banco y la CLABE cuando estén disponibles.</p>
+              <a className="inline-link" href="#redes">Ver redes oficiales <ArrowDown size={17} /></a>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
