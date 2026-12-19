@@ -1,3 +1,5 @@
+import streetPhoto from './assets/calle-1200.webp'
+import streetPhotoSmall from './assets/calle-640.webp'
 import { ArrowRight } from 'lucide-react'
 import { homeSection, media } from './routes'
 
@@ -44,11 +46,18 @@ export function MakingOf() {
           srcSet={`${media(`${photo}-640.webp`)} 640w, ${media(`${photo}-1200.webp`)} 1200w`}
           sizes="(max-width: 820px) 90vw, 45vw" width="1200" height="800" loading="lazy" alt={alt} /></figure>
       </section>)}
-      <section className="making-story" data-reveal aria-labelledby="making-story-title">
+      <section className="making-chapter making-story" aria-labelledby="making-story-title">
+        <div data-reveal>
         <h2 id="making-story-title">Una ciudad, distintas perspectivas</h2>
         <p>La historia sigue a un elenco coral que se reparte el protagonismo. Un mismo robo se cuenta desde distintas perspectivas, junto con las consecuencias que provoca. La ciudad ficticia del relato, llamada Ciudad de Juárez, está inspirada en Xicotepec de Juárez.</p>
         <p>Los diálogos recogen la jerga mexicana y la diversidad de modismos de sus habitantes. El drama y la acción conviven con la sátira social y política, mediante personajes y conversaciones que aportan ligereza a una historia intensa.</p>
         <a className="inline-link" href={homeSection('elenco')}>Conoce al elenco <ArrowRight size={17} /></a>
+        </div>
+        <figure data-reveal>
+          <img src={streetPhoto} srcSet={`${streetPhotoSmall} 640w, ${streetPhoto} 1200w`}
+            sizes="(max-width: 820px) 90vw, 45vw" width="1200" height="800" loading="lazy"
+            alt="Cuatro integrantes del proyecto al aire libre, con las calles y las montañas de Xicotepec al fondo." />
+        </figure>
       </section>
     </div>
   </article>

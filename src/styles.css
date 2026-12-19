@@ -405,6 +405,5 @@ main:focus { outline: none; }
 .making-chapter h2, .making-story h2 { font: 700 clamp(2.2rem,3.4vw,3.5rem)/1 var(--display); }
 .making-chapter p, .making-story p { margin-top: 1rem; color: var(--muted); line-height: 1.85; text-align: justify; hyphens: auto; }
 .making-chapter img { width: 100%; height: auto; aspect-ratio: 1.4; object-fit: cover; border: 1px solid var(--rule); }
-.making-story { max-width: 48rem; padding-top: 3rem; border-top: 1px solid var(--rule); }
 .making-story .inline-link { margin-top: 1.25rem; }
 @media (max-width: 820px) { .making-chapter { grid-template-columns: 1fr; } }
