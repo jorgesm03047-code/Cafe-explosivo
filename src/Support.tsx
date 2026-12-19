@@ -22,7 +22,10 @@ export function Sponsors() {
         <ul className="sponsor-grid" aria-label="Patrocinadores de la película">
           {sponsors.map(({ name, logo }) => (
             <li key={logo} data-reveal className={logo === 'tecsm' ? 'sponsor-tecsm' : undefined}>
-              <img src={media(`sponsors/${logo}.webp`)} alt={name} />
+              {logo === 'tecsm'
+                ? <span className="tecsm-logo" role="img" aria-label={name}
+                    style={{ maskImage: `url("${media('sponsors/tecsm.webp')}")` }} />
+                : <img src={media(`sponsors/${logo}.webp`)} alt={name} />}
             </li>
           ))}
         </ul>

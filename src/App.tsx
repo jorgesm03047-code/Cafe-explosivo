@@ -250,7 +250,10 @@ function Footer() {
     <footer className="site-footer">
       <div className="wrap footer-inner" data-reveal>
         <a href={homeSection('inicio')}><Brand /></a>
-        <p>Una película de Pan J. Gael</p>
+        <div className="footer-credits">
+          <p>Una película de Pan J. Gael</p>
+          <p className="developer-credit">Web desarrollada por Jorge Santos by TECSM</p>
+        </div>
         <nav id="redes" className="footer-social" aria-label="Redes sociales oficiales">
           {socialLinks.map(({ id, label, url }) => (
             <a key={id} href={url} target="_blank" rel="noreferrer" aria-label={label}>
@@ -262,7 +265,6 @@ function Footer() {
         </nav>
         <a href={homeSection('inicio')} className="back-to-top">Volver al inicio <ArrowUp size={16} /></a>
       </div>
-      <p className="wrap developer-credit">Web desarrollada por Jorge Santos by TECSM</p>
     </footer>
   )
 }
