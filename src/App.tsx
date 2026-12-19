@@ -262,6 +262,7 @@ function Footer() {
         </nav>
         <a href={homeSection('inicio')} className="back-to-top">Volver al inicio <ArrowUp size={16} /></a>
       </div>
+      <p className="wrap developer-credit">Web desarrollada por Jorge Santos by TECSM</p>
     </footer>
   )
 }

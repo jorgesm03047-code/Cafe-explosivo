@@ -35,6 +35,7 @@ export const sponsors = [
   { name: 'Hotel Tres Reinas', logo: 'tres-reinas' },
   { name: 'CVF y Asociados', logo: 'cvf' },
   { name: 'Habala Joyería', logo: 'habala' },
+  { name: 'TECSM', logo: 'tecsm' },
 ]
 
 // Positions and sizes, as percentages of the complete poster.

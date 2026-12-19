@@ -21,7 +21,9 @@ export function Sponsors() {
         </div>
         <ul className="sponsor-grid" aria-label="Patrocinadores de la película">
           {sponsors.map(({ name, logo }) => (
-            <li key={logo} data-reveal><img src={media(`sponsors/${logo}.webp`)} alt={name} /></li>
+            <li key={logo} data-reveal className={logo === 'tecsm' ? 'sponsor-tecsm' : undefined}>
+              <img src={media(`sponsors/${logo}.webp`)} alt={name} />
+            </li>
           ))}
         </ul>
         <div className="support-links" data-reveal>
