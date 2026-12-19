@@ -135,10 +135,10 @@ function Trailer() {
           </div>
           <div className="screen-content">
             {videoId ? (
-              <button ref={trigger} type="button" className="play-trigger" onClick={() => {
+              <button ref={trigger} type="button" className="play-trigger" aria-haspopup="dialog" onClick={() => {
                 dialogue.current?.showModal()
                 setPlaying(true)
-              }}><span className="play-icon"><Play fill="currentColor" /></span> Reproducir en YouTube</button>
+              }}><span className="play-icon"><Play fill="currentColor" aria-hidden="true" /></span><span className="play-label">Ver tráiler</span></button>
             ) : <p className="trailer-pending"><span className="play-icon"><Play fill="currentColor" aria-hidden="true" /></span> Tráiler oficial pendiente</p>}
           </div>
         </div>
