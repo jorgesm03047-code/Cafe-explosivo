@@ -9,6 +9,8 @@ function mountHero(hero: HTMLElement, poster: HTMLElement) {
   let mounted = true
   let stopPointer: (() => void) | undefined
   let layerObserver: IntersectionObserver | undefined
+  let visibilityObserver: IntersectionObserver | undefined
+  let updateVisibility: (() => void) | undefined
 
   const context = gsap.context(() => {
     gsap.from('[data-hero-copy] > *', {
@@ -29,6 +31,26 @@ function mountHero(hero: HTMLElement, poster: HTMLElement) {
       .to('.city', { y: () => 14 * distance() }, 0)
       .to('.scene-light', { '--light-intensity': .5 }, 0)
       .to('.scene-orbit', { rotation: -9 }, 0)
+
+    const drift = layers.map((layer, index) => gsap.to(layer, {
+      '--drift-x': [1.2, -.9, -1.4, .8][index],
+      '--drift-y': [-2.4, 1.8, -1.6, 2.8][index],
+      duration: 2.8 + index * .45,
+      ease: 'sine.inOut',
+      repeat: -1,
+      yoyo: true,
+      paused: true,
+    }))
+    let inView = false
+    updateVisibility = () => {
+      drift.forEach(tween => tween.paused(!inView || document.hidden || poster.dataset.layered !== 'true'))
+    }
+    visibilityObserver = new IntersectionObserver(entries => {
+      inView = entries.some(entry => entry.isIntersecting)
+      updateVisibility?.()
+    })
+    visibilityObserver.observe(hero)
+    document.addEventListener('visibilitychange', updateVisibility)
 
     if (desktop.matches) {
       const offset = gsap.quickTo(poster, 'x', { duration: 0.65, ease: 'power3.out' })
@@ -69,7 +91,10 @@ function mountHero(hero: HTMLElement, poster: HTMLElement) {
         if (!layer.getAttribute('src')) layer.src = layer.dataset.layerSrc!
         return layer.decode()
       })).then(() => {
-        if (mounted) poster.dataset.layered = 'true'
+        if (mounted) {
+          poster.dataset.layered = 'true'
+          updateVisibility?.()
+        }
       }).catch(() => {})
     })
     layerObserver.observe(hero)
@@ -78,6 +103,8 @@ function mountHero(hero: HTMLElement, poster: HTMLElement) {
   return () => {
     mounted = false
     layerObserver?.disconnect()
+    visibilityObserver?.disconnect()
+    if (updateVisibility) document.removeEventListener('visibilitychange', updateVisibility)
     delete poster.dataset.layered
     stopPointer?.()
     context.revert()
