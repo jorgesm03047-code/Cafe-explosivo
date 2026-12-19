@@ -1,16 +1,16 @@
-import { Gallery, Modal, SoundToggle } from './Experience'
+import { MakingOf } from './MakingOf'
+import { Gallery, Modal } from './Experience'
 import { useEffect, useRef, useState } from 'react'
-import type { KeyboardEvent } from 'react'
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Menu, Play, X } from 'lucide-react'
 import { siFacebook, siInstagram, siTiktok, siYoutube } from 'simple-icons'
-import { cast, film, posterLayers, production, socialLinks } from './content'
+import { cast, film, posterLayers, socialLinks } from './content'
 import { homeSection, media, page, routes } from './routes'
 import { Donations, Sponsors } from './Support'
 
 const navigation = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'trailer', label: 'Tráiler' },
-  { id: 'historia', label: 'La historia' },
+  { id: 'historia', label: 'Cómo lo hicimos' },
   { id: 'elenco', label: 'Cast' },
 ]
 
@@ -54,7 +54,7 @@ function Header() {
         </button>
         <nav id="navegacion" aria-label="Navegación principal" className={menuOpen ? 'nav open' : 'nav'}>
           {navigation.map(({ id, label }) => (
-            <a href={homeSection(id)} key={id} aria-current={page === 'inicio' && active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
+            <a href={id === 'historia' ? routes.makingOf : homeSection(id)} key={id} aria-current={id === 'historia' && page === 'como-lo-hicimos' ? 'page' : page === 'inicio' && active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
           <a href={routes.sponsors} aria-current={page === 'patrocinadores' ? 'page' : undefined}
             onClick={() => setMenuOpen(false)}>Patrocinadores</a>
@@ -165,39 +165,18 @@ function Trailer() {
 }
 
 function Production() {
-  const [chapter, setChapter] = useState(0)
-  const { photo, alt } = production[chapter]
-
-  function moveTab(event: KeyboardEvent<HTMLButtonElement>) {
-    const offsets: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? production.length - 1
-      : (chapter + offsets[event.key] + production.length) % production.length
-    if (Number.isNaN(next)) return
-    event.preventDefault()
-    setChapter(next)
-    document.getElementById(`chapter-${next}`)?.focus()
-  }
-
   return (
     <section id="historia" className="production section-pad" aria-labelledby="story-title">
       <div className="wrap production-grid">
         <div className="production-copy" data-reveal>
           <SectionHeading label="Detrás de cámaras" title="¿Cómo lo hicimos?" id="story-title" />
-          <div className="chapters" role="tablist" aria-label="Historia de la producción">
-            {production.map(({ title }, index) => <button type="button" role="tab" key={title} id={`chapter-${index}`}
-              aria-selected={index === chapter} aria-controls={`chapter-panel-${index}`} tabIndex={index === chapter ? 0 : -1}
-              onClick={() => setChapter(index)} onKeyDown={moveTab}>{title}</button>)}
-          </div>
-          {production.map(({ text: chapterText }, index) => <div id={`chapter-panel-${index}`} key={index} className="chapter-panel"
-            role="tabpanel" aria-labelledby={`chapter-${index}`} hidden={index !== chapter} tabIndex={index === chapter ? 0 : -1}>
-            <p>{chapterText}</p>
-          </div>)}
-          <a className="inline-link" href="#elenco">Conoce al elenco <ArrowRight size={17} /></a>
+          <p className="production-summary">Un guion personal de Pan J. Gael se convirtió en un largometraje con un equipo de Xicotepec. Conoce el origen, el rodaje y las calles que inspiraron la película.</p>
+          <a className="button primary" href={routes.makingOf}>Descubre cómo lo hicimos <ArrowRight size={17} /></a>
         </div>
-        <figure className="production-photo" data-reveal key={photo}>
-          <img width="1200" height="800" src={media(`${photo}-1200.webp`)} srcSet={`${media(`${photo}-640.webp`)} 640w, ${media(`${photo}-1200.webp`)} 1200w`}
-            sizes="(max-width: 800px) 90vw, 45vw" loading="lazy" alt={alt} />
-          <figcaption><span /> Archivo del rodaje</figcaption>
+        <figure className="production-photo" data-reveal>
+          <img width="1200" height="800" src={media('claqueta-1200.webp')}
+            srcSet={`${media('claqueta-640.webp')} 640w, ${media('claqueta-1200.webp')} 1200w`}
+            sizes="(max-width: 820px) 90vw, 45vw" loading="lazy" alt="Integrante del equipo con la claqueta del rodaje." />
         </figure>
       </div>
     </section>
@@ -272,7 +251,6 @@ function Footer() {
       <div className="wrap footer-inner" data-reveal>
         <a href={homeSection('inicio')}><Brand /></a>
         <p>Una película de Pan J. Gael</p>
-        <SoundToggle />
         <nav id="redes" className="footer-social" aria-label="Redes sociales oficiales">
           {socialLinks.map(({ id, label, url }) => (
             <a key={id} href={url} target="_blank" rel="noreferrer" aria-label={label}>
@@ -336,7 +314,7 @@ export function App() {
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Header />
       <main id="contenido" tabIndex={-1}>
-        {page === 'patrocinadores' ? <Sponsors /> : page === 'donativos' ? <Donations /> : <Home />}
+        {page === 'patrocinadores' ? <Sponsors /> : page === 'donativos' ? <Donations /> : page === 'como-lo-hicimos' ? <MakingOf /> : <Home />}
       </main>
       <Footer />
     </>

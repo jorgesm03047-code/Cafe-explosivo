@@ -51,24 +51,3 @@ export const cast = [
   { character: '', actor: '', photo: 'personaje-3.webp' },
   { character: '', actor: '', photo: 'personaje-4.webp' },
 ]
-
-export const production = [
-  {
-    title: 'El origen',
-    photo: 'claqueta',
-    alt: 'Integrante del equipo con una claqueta durante el rodaje.',
-    text: 'A los 19 años, Jesús Gael Escamilla Pelcastre, conocido como Pan J. Gael, tomó un guion personal titulado EGO y lo convirtió en un largometraje. Escribió, dirigió y produjo el proyecto en su ciudad de origen, Xicotepec de Juárez.',
-  },
-  {
-    title: 'El rodaje',
-    photo: 'rodaje',
-    alt: 'Equipo de cámara filmando a dos actores en un interior de Xicotepec.',
-    text: 'Cerca de 50 personas de Xicotepec y la región acudieron al casting. El rodaje comenzó el 1 de julio de 2026, con 12 personas detrás de cámaras y 8 intérpretes principales. El clima de Xicotepec fue uno de los mayores retos de la filmación.',
-  },
-  {
-    title: 'La historia',
-    photo: 'equipo',
-    alt: 'Integrantes de la producción en una camioneta durante el rodaje.',
-    text: 'La ciudad ficticia del filme toma sus calles y su habla de Xicotepec. Lugares como la Xochipila y el Zócalo aparecen en pantalla junto con las calles cotidianas. Del mismo robo surgen perspectivas que cruzan el drama, la acción y la sátira.',
-  },
-]

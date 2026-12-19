@@ -31,7 +31,7 @@ Edita [src/content.ts](src/content.ts) y vuelve a compilar.
 | `socialLinks` | Los enlaces oficiales de Instagram, Facebook, YouTube y TikTok. Se muestran en el pie de las tres páginas. `instagramUrl` también se usa en el botón de patrocinio. |
 | `sponsors` | El nombre y el nombre base del archivo WebP de cada patrocinador. Los logotipos están en `public/media/sponsors/`. |
 | `cast` | El nombre de cada personaje, el de su intérprete y, si se facilita un retrato oficial, su archivo en `public/media/`. Las fichas siguen el orden de las caras en el póster de izquierda a derecha. |
-| `production` | Texto, pie alternativo y nombre base de la foto de cada capítulo. El componente espera las versiones `-640.webp` y `-1200.webp`. |
+| `src/MakingOf.tsx` | Texto e imágenes de la página «¿Cómo lo hicimos?». |
 
 ## Sustituir los recursos de imagen
 
@@ -45,8 +45,6 @@ Edita [src/content.ts](src/content.ts) y vuelve a compilar.
 
 Las secciones y los logotipos tienen entradas breves al aparecer en pantalla. GSAP sincroniza las cuatro capas del póster con el desplazamiento en escritorio y móvil, con un movimiento suave al pasar el cursor en escritorio. El póster estático se muestra mientras cargan las capas y con movimiento reducido. El sitio respeta la preferencia de movimiento reducido y ofrece un enlace para saltar al contenido, navegación por teclado, pestañas con flechas y cierre del reproductor con Escape.
 
-## Galería, fichas y ambiente
+## Galería y fichas
 
-La galería usa tres fotografías reales del rodaje. Cada foto abre un visor con zoom y navegación por flechas. Las fichas del cast toman nombres y retratos de `cast` en `src/content.ts`. Los créditos sin confirmar se muestran como pendientes.
-
-El botón del pie activa un ambiente tonal original generado con Web Audio. Se inicia mediante una acción del visitante y se pausa al abrir diálogos o al ocultar la pestaña. Las transiciones entre páginas usan View Transitions cuando el navegador las admite. Los efectos respetan la preferencia de movimiento reducido.
+La galería usa tres fotografías reales del rodaje. Cada foto abre un visor con zoom y navegación por flechas. La página `/como-lo-hicimos/` amplía el texto de producción suministrado. Las fichas del cast toman nombres y retratos de `cast` en `src/content.ts`. Los créditos sin confirmar se muestran como pendientes.

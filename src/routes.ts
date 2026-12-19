@@ -1,9 +1,10 @@
 const entry = document.getElementById('root')?.dataset.page
-export const page = entry === 'patrocinadores' || entry === 'donativos' ? entry : 'inicio'
+export const page = entry === 'patrocinadores' || entry === 'donativos' || entry === 'como-lo-hicimos' ? entry : 'inicio'
 
 const root = page === 'inicio' ? './' : '../'
 
 export const routes = {
+  makingOf: `${root}como-lo-hicimos/`,
   sponsors: `${root}patrocinadores/`,
   donations: `${root}donativos/`,
 }
