@@ -272,7 +272,7 @@ main:focus { outline: none; }
   html { scroll-padding-top: 4.75rem; }
   .header-inner { min-height: 4.2rem; }
   .brand { width: 6.85rem; }
-  .menu-toggle { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; background: #1c201a; border: 1px solid #3b4338; }
+  .menu-toggle { display: grid; place-items: center; width: 2.65rem; height: 2.65rem; background: transparent; border: 0; }
   .nav { display: none; position: absolute; top: 100%; inset-inline: 0; padding: .6rem var(--gutter) 1.2rem; background: #121411; border-bottom: 1px solid var(--rule); }
   .nav.open { display: grid; gap: 0; }
   .nav > a:not(.button) { justify-items: start; border-bottom: 1px solid var(--rule); }
