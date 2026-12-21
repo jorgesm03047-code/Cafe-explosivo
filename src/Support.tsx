@@ -24,7 +24,10 @@ export function Sponsors() {
             <li key={logo} data-reveal className={logo === 'tecsm' ? 'sponsor-tecsm' : undefined}>
               {logo === 'tecsm'
                 ? <span className="tecsm-logo" role="img" aria-label={name}
-                    style={{ maskImage: `url("${media('sponsors/tecsm.webp')}")` }} />
+                    style={{
+                      maskImage: `url("${media('sponsors/tecsm.webp')}")`,
+                      WebkitMaskImage: `url("${media('sponsors/tecsm.webp')}")`,
+                    }} />
                 : <img src={media(`sponsors/${logo}.webp`)} alt={name} />}
             </li>
           ))}

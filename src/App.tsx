@@ -1,19 +1,20 @@
 import { loadYouTubeAPI } from './youtube'
 import type { YouTubePlayer } from './youtube'
 import { MakingOf } from './MakingOf'
-import { Gallery, Modal } from './Experience'
+import { Gallery } from './Experience'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Menu, Play, X } from 'lucide-react'
 import { siFacebook, siInstagram, siTiktok, siYoutube } from 'simple-icons'
-import { cast, film, posterLayers, socialLinks } from './content'
+import { film, posterLayers, socialLinks } from './content'
 import { homeSection, media, page, routes } from './routes'
 import { Donations, Sponsors } from './Support'
+import { CastPage, Crew } from './Crew'
+import { NotFound } from './NotFound'
 
 const navigation = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'trailer', label: 'Tráiler' },
   { id: 'historia', label: 'Cómo lo hicimos' },
-  { id: 'elenco', label: 'Cast' },
 ]
 
 function Brand() {
@@ -58,6 +59,10 @@ function Header() {
           {navigation.map(({ id, label }) => (
             <a href={id === 'historia' ? routes.makingOf : homeSection(id)} key={id} aria-current={id === 'historia' && page === 'como-lo-hicimos' ? 'page' : page === 'inicio' && active === id ? 'location' : undefined} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
+          <a href={routes.cast} aria-current={page === 'cast' ? 'page' : undefined}
+            onClick={() => setMenuOpen(false)}>Cast</a>
+          <a href={routes.production} aria-current={page === 'produccion' ? 'page' : undefined}
+            onClick={() => setMenuOpen(false)}>Producción</a>
           <a href={routes.sponsors} aria-current={page === 'patrocinadores' ? 'page' : undefined}
             onClick={() => setMenuOpen(false)}>Patrocinadores</a>
           <a className="button header-donate" href={routes.donations} aria-current={page === 'donativos' ? 'page' : undefined}
@@ -241,47 +246,6 @@ function Production() {
   )
 }
 
-function Cast() {
-  const [selected, setSelected] = useState<number | null>(null)
-  const member = selected === null ? null : cast[selected]
-  return (
-    <section id="elenco" className="cast section-pad" aria-labelledby="cast-title">
-      <div className="wrap">
-        <div className="section-intro" data-reveal>
-          <SectionHeading title="Cast" id="cast-title" />
-          <p>Cuatro personajes del póster de la película.</p>
-        </div>
-        <div className="cast-grid">
-          {cast.map(({ character, actor, photo }, index) => (
-            <article className="cast-card" data-reveal key={photo}>
-              <button className="cast-open" onClick={() => setSelected(index)} aria-label={`Ver ficha de ${character || `Personaje ${index + 1}`}`}>
-              <div className="cast-portrait">
-                <img src={media(photo)} width="294" height="345" loading="lazy" alt="" />
-                <span className="grain" />
-              </div>
-              <div className="cast-label">
-                <h3>{character || `Personaje ${index + 1}`}</h3>
-                <p>{actor || 'Intérprete por confirmar'}</p>
-              </div>
-              <span className="cast-detail-link">Ver ficha <ArrowUpRight size={16} /></span>
-              </button>
-            </article>
-          ))}
-        </div>
-      </div>
-      <Modal open={member !== null} title="Ficha del elenco" onClose={() => setSelected(null)}>
-        {member && <div className="cast-profile">
-          <img src={media(member.photo)} alt={member.character || `Personaje ${selected! + 1}`} />
-          <div><p className="eyebrow">Elenco</p><h2>{member.character || `Personaje ${selected! + 1}`}</h2>
-            <p>{member.actor || 'Intérprete por confirmar'}</p>
-            <p>Retrato del póster oficial de Café Explosivo de Juárez.</p>
-          </div>
-        </div>}
-      </Modal>
-    </section>
-  )
-}
-
 function HomeSupport() {
   return (
     <section className="home-support" id="donativos" aria-labelledby="donation-title">
@@ -334,7 +298,6 @@ function Home() {
       <Trailer />
       <Production />
       <Gallery />
-      <Cast />
       <HomeSupport />
     </>
   )
@@ -375,7 +338,7 @@ export function App() {
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Header />
       <main id="contenido" tabIndex={-1}>
-        {page === 'patrocinadores' ? <Sponsors /> : page === 'donativos' ? <Donations /> : page === 'como-lo-hicimos' ? <MakingOf /> : <Home />}
+        {page === 'patrocinadores' ? <Sponsors /> : page === 'donativos' ? <Donations /> : page === 'como-lo-hicimos' ? <MakingOf /> : page === 'produccion' ? <Crew /> : page === 'cast' ? <CastPage /> : page === '404' ? <NotFound /> : <Home />}
       </main>
       <Footer />
     </>

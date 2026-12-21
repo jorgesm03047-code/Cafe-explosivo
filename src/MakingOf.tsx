@@ -1,7 +1,7 @@
 import streetPhoto from './assets/calle-1200.webp'
 import streetPhotoSmall from './assets/calle-640.webp'
 import { ArrowRight } from 'lucide-react'
-import { homeSection, media } from './routes'
+import { media, routes } from './routes'
 
 const chapters = [
   {
@@ -51,7 +51,7 @@ export function MakingOf() {
         <h2 id="making-story-title">Una ciudad, distintas perspectivas</h2>
         <p>La historia sigue a un elenco coral que se reparte el protagonismo. Un mismo robo se cuenta desde distintas perspectivas, junto con las consecuencias que provoca. La ciudad ficticia del relato, llamada Ciudad de Juárez, está inspirada en Xicotepec de Juárez.</p>
         <p>Los diálogos recogen la jerga mexicana y la diversidad de modismos de sus habitantes. El drama y la acción conviven con la sátira social y política, mediante personajes y conversaciones que aportan ligereza a una historia intensa.</p>
-        <a className="inline-link" href={homeSection('elenco')}>Conoce al elenco <ArrowRight size={17} /></a>
+        <a className="inline-link" href={routes.cast}>Conoce al elenco <ArrowRight size={17} /></a>
         </div>
         <figure data-reveal>
           <img src={streetPhoto} srcSet={`${streetPhotoSmall} 640w, ${streetPhoto} 1200w`}

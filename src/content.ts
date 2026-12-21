@@ -47,8 +47,27 @@ export const posterLayers = [
 ]
 
 export const cast = [
-  { character: '', actor: '', photo: 'personaje-1.webp' },
-  { character: '', actor: '', photo: 'personaje-2.webp' },
-  { character: '', actor: '', photo: 'personaje-3.webp' },
-  { character: '', actor: '', photo: 'personaje-4.webp' },
+  { character: 'Héctor', actor: 'Jaime Rendon', photo: 'cast/hector.webp', position: 'center 22%' },
+  { character: 'Duncan', actor: 'Harold Peralta', photo: 'cast/duncan.webp', position: 'center 25%' },
+  { character: 'Felipe', actor: 'Enrique García', photo: 'cast/felipe.webp', position: 'center 42%' },
+  { character: 'Daniel de Jesús "Danchu"', actor: 'Diego Hernández "Yiyo"', photo: 'cast/danchu.webp', position: 'center 35%' },
+  { character: 'Chombo', actor: 'Sr. Luif', photo: 'cast/chombo.webp', position: 'center 18%' },
+  { character: 'Chilaquil', actor: 'Álvaro "AXO" Huerta', photo: 'cast/chilaquil.webp', position: 'center 20%' },
+  { character: 'Sienna Moraz', actor: 'Lili Escamilla', photo: 'cast/sienna-moraz.webp', position: 'center 16%' },
+  { character: 'Samuel Cruz "el piraña"', actor: 'Luis Platonx', photo: 'cast/samuel-cruz.webp', position: 'center 20%' },
+  { character: 'Yuli', actor: 'Ale Santamaría', photo: 'cast/yuli.webp', position: 'center 20%' },
+  { character: 'Rebeca', actor: 'Victoria Ramírez', photo: 'cast/rebeca.webp', position: 'center 25%' },
+  { character: 'Felicia (mamá de Duncan)', actor: 'Nere Cabrera', photo: 'cast/felicia.webp', position: '62% 24%' },
+]
+
+export const crew = [
+  { name: 'Pan J. Gael', role: 'Escritor · Director · Director de fotografía · Editor', photo: 'crew/pan-j-gael.webp', position: 'center 25%' },
+  { name: 'Alan Rivera', role: 'Diseñador sonoro · Microfonista · Edición de sonido', photo: 'crew/alan-rivera.webp', position: '60% 25%' },
+  { name: 'Jesús Márquez', role: 'Diseño de producción · Diseño de utilería · Diseño gráfico', photo: 'crew/jesus-marquez.webp', position: 'center 22%' },
+  { name: 'Juan Yagami', role: 'Cámara · Fotografía adicional · Asistente de iluminación', photo: 'crew/juan-yagami.webp', position: 'center 22%' },
+  { name: 'Valeria Rivera A.', role: 'Asistente de dirección', photo: 'crew/valeria-rivera.webp', position: 'center 25%' },
+  { name: 'Ale Santamaría', role: 'Logística · Cámara', photo: 'crew/ale-santamaria.webp', position: 'center 20%' },
+  { name: 'Lalo Cabrera', role: 'Asistente de producción', photo: 'crew/lalo-cabrera.webp', position: 'center 20%' },
+  { name: 'Santiago Morales', role: 'Productor asociado', photo: 'crew/santiago-morales.webp', position: 'center 24%' },
+  { name: 'Ilse Escamilla', role: 'Asistente de producción', photo: 'crew/ilse-escamilla.webp', position: 'center 20%' },
 ]
