@@ -31,7 +31,6 @@ export function NotFound() {
             <figure className="cast-card not-found-card" data-reveal key={photo}>
               <div className="cast-portrait">
                 <img src={media(photo)} width="294" height="345" alt={alt} />
-                <span className="grain" />
               </div>
               <figcaption className="not-found-quote">{quote}</figcaption>
             </figure>

@@ -16,7 +16,6 @@ export function CastPage() {
             <article className="cast-card" data-reveal key={photo}>
               <div className="cast-portrait">
                 <img src={media(photo)} width="294" height="345" loading="lazy" alt={character || `Personaje ${index + 1}`} style={position ? { objectPosition: position } : undefined} />
-                <span className="grain" />
               </div>
               <div className="cast-label">
                 <h2>{character || `Personaje ${index + 1}`}</h2>
@@ -48,7 +47,6 @@ export function Crew() {
             <article className="cast-card" data-reveal key={photo}>
               <div className="cast-portrait">
                 <img src={media(photo)} width="294" height="345" loading="lazy" alt={name} style={position ? { objectPosition: position } : undefined} />
-                <span className="grain" />
               </div>
               <div className="cast-label">
                 <h2>{name}</h2>
