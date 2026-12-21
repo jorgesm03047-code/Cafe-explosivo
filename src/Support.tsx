@@ -1,4 +1,6 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Landmark } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Landmark } from 'lucide-react'
+import { siMercadopago } from 'simple-icons'
 import { donationAccount, instagramUrl, sponsors } from './content'
 import { media, routes } from './routes'
 
@@ -43,6 +45,15 @@ export function Sponsors() {
 export function Donations() {
   const { beneficiary, bank, clabe } = donationAccount
   const accountAvailable = beneficiary && bank && clabe
+  const [copied, setCopied] = useState(false)
+
+  function copyClabe() {
+    if (!navigator.clipboard) return
+    void navigator.clipboard.writeText(clabe).then(() => {
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2500)
+    }).catch(() => {})
+  }
 
   return (
     <section className="support-page donations-page section-pad" aria-labelledby="donations-title">
@@ -61,14 +72,32 @@ export function Donations() {
         </div>
         <div className="donation donation-panel" data-reveal>
           <span className="grain" />
-          <Landmark className="donation-icon" aria-hidden="true" size={32} strokeWidth={1.5} />
+          <div className="donation-header">
+            <Landmark className="donation-icon" aria-hidden="true" size={30} strokeWidth={1.5} />
+            <span className="donation-brand" aria-label="Mercado Pago">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
+                <path d={siMercadopago.path} />
+              </svg>
+              <span>Mercado Pago</span>
+            </span>
+          </div>
           <h2>Transferencia bancaria</h2>
           {accountAvailable ? (
-            <dl className="bank-details">
-              <div><dt>Titular</dt><dd>{beneficiary}</dd></div>
-              <div><dt>Banco</dt><dd>{bank}</dd></div>
-              <div><dt>CLABE</dt><dd>{clabe}</dd></div>
-            </dl>
+            <>
+              <dl className="bank-details">
+                <div><dt>Beneficiario</dt><dd>{beneficiary}</dd></div>
+                <div><dt>Institución</dt><dd>{bank}</dd></div>
+                <div>
+                  <dt>CLABE</dt>
+                  <dd className="bank-clabe">
+                    <code>{clabe}</code>
+                    <button type="button" className="copy-clabe" onClick={copyClabe}>
+                      {copied ? <><Check size={14} /> Copiada</> : <><Copy size={14} /> Copiar</>}
+                    </button>
+                  </dd>
+                </div>
+              </dl>
+            </>
           ) : (
             <>
               <p>Los datos de la cuenta bancaria para transferencias están pendientes. Publicaremos aquí el titular, el banco y la CLABE cuando estén disponibles.</p>

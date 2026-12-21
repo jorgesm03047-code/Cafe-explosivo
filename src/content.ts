@@ -6,9 +6,9 @@ export const film = {
 }
 
 export const donationAccount = {
-  beneficiary: '',
-  bank: '',
-  clabe: '',
+  beneficiary: 'Jesús Gael Escamilla Pelcastre',
+  bank: 'Mercado Pago W',
+  clabe: '722969015062399341',
 }
 
 export const instagramUrl = 'https://www.instagram.com/cafexplosivodejuarez.oficial?vrfl=dmdncG9vcm1yazc0'

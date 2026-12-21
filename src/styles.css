@@ -455,3 +455,18 @@ main:focus { outline: none; }
 }
 .crew-intro { max-width: 44rem; margin-bottom: 2.5rem; }
 .crew-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2rem; }
+.donation-header { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.donation-header .donation-icon { margin-bottom: 0; }
+.donation-brand {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .75rem;
+  border: 1px solid #00b1ea55; background: #00b1ea18; color: #5bd4ff;
+  font-size: .82rem; font-weight: 700; letter-spacing: .01em;
+}
+.bank-clabe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.bank-clabe code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95rem; letter-spacing: .04em; color: var(--cream); }
+.copy-clabe {
+  display: inline-flex; align-items: center; gap: .38rem; padding: .35rem .7rem;
+  border: 1px solid #ad7c6e80; background: #14100eb8; color: var(--cream); font-size: .74rem; font-weight: 650;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.copy-clabe:hover { background: var(--coral); border-color: var(--coral); color: var(--ink); }
